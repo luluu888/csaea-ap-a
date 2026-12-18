@@ -165,21 +165,25 @@ public class ReadFiles {
      * name with a score >= cutoff.
      * Example: grades.txt, 90  ->  [Ada, Katherine]
      * Tools:   hasNext(), next(), nextInt(), building a new list with add(obj)
+     * 
      */
 
-    public static ArrayList<Integer> passing(String filename) throws IOException{
+    public static ArrayList<String> passing(String filename) throws IOException{
         
       Scanner s = new Scanner(new File(filename));
         // create empty arraylist
-        ArrayList<Integer> scores = new ArrayList<Integer>();
+        ArrayList<String> result = new ArrayList<String>();
 
         while (s.hasNext()){
-            s.next(); //reads name but does not save it
-            scores.add(s.nextInt()); //add sccores to arraylist
+            String name = s.next(); 
+            int score = s.nextInt();
+            if (score >= 63){
+                result.add(name); //add scores to arraylist
+            }
         }
         s.close();
-        System.out.println(scores);
-        return scores;
+        System.out.println(result);
+        return result;
     }
 
 }
